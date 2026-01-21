@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vitrine Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/vitrine.css">
+    <style>
+        :root { --orange: #ee4d2d; --bg: #f5f5f5; --ifood-red: #ea1d2c; --gourmet-dark: #2d2d2d; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background-color: var(--bg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow-x: hidden; }
+        
+        /* Topo Exclusivo do Cartão */
+        .header-cartao { background: #fff; padding: 25px 15px; text-align: center; border-bottom: 1px solid #eee; position: relative; }
+        .foto-cartao { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid var(--orange); margin-bottom: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .btn-voltar-topo { position: absolute; top: 15px; left: 15px; background: #444; color: white; text-decoration: none; padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+        .nome-loja-cartao { margin: 0; font-size: 20px; font-weight: 800; color: #111; }
+        .msg-boas-vindas { font-size: 14px; color: #666; margin: 5px 0 0; }
+
+        /* Integração de Estilos Vitrine/Gourmet */
+        body.gourmet-mode { background: #fff; }
+        body.gourmet-mode .foto-cartao { border-color: var(--ifood-red); }
+        #productDetail { min-height: 50vh; padding-bottom: 100px; }
+
+        /* Elementos de Interface Reutilizados */
+        .tamanho-container { margin: 15px 0; }
+        .tamanho-label { font-size: 13px; font-weight: 700; color: #444; margin-bottom: 8px; display: block; }
+        .tamanho-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+        .btn-tamanho { border: 1px solid #ddd; background: #fff; padding: 8px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; min-width: 45px; text-align: center; }
+        .btn-tamanho.selected { border-color: var(--orange); color: var(--orange); background: #fff5f2; }
+
+        #modalComida { position: fixed; bottom: -100%; left: 0; width: 100%; background: #fff; z-index: 2100; transition: 0.4s; border-radius: 20px 20px 0 0; box-shadow: 0 -5px 20px rgba(0,0,0,0.1); max-height: 90vh; overflow-y: auto; padding-bottom: 30px; }
+        #modalComida.active { bottom: 0; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2050; display: none; }
+        .modal-header { padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: #fff; z-index: 2; }
+        
+        .config-section-title { background: #f8f8f8; padding: 10px 15px; font-size: 14px; font-weight: 700; color: #333; }
+        .config-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border-bottom: 1px solid #f2f2f2; cursor: pointer; }
+        .config-info { display: flex; flex-direction: column; text-align: left; }
+        .config-name { font-size: 14px; font-weight: 500; }
+        .config-price { font-size: 13px; color: #666; margin-top: 2px; }
+
+        .btn-gourmet-action { width: 100%; background: var(--ifood-red); color: #fff; padding: 14px; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .obs-box { width: 100%; border: 1px solid #e2e2e2; border-radius: 8px; padding: 10px; min-height: 60px; font-family: inherit; background: #f9f9f9; resize: none; outline: none; font-size: 13px; }
+
+        .bar-montar-container { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 500px; background: var(--ifood-red); color: white; padding: 15px 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(234, 29, 44, 0.4); display: none; justify-content: space-between; align-items: center; z-index: 1000; cursor: pointer; }
+
+        #carrinho-flutuante { position: fixed; bottom: 20px; right: 20px; background: var(--orange); color: #fff; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 1000; cursor: pointer; }
+        #carrinho-count { position: absolute; top: -5px; right: -5px; background: #333; color: #fff; font-size: 12px; padding: 4px 8px; border-radius: 10px; font-weight: bold; border: 2px solid #fff; }
+    </style>
+</head>
+<body>
+
+    <header class="header-cartao">
+        <a href="index.html" class="btn-voltar-topo">Ver mais lojas</a>
+        <img src="https://via.placeholder.com/90" id="fotoLojista" class="foto-cartao">
+        <h2 id="nomeLojista" class="nome-loja-cartao">Carregando...</h2>
+        <p id="msgBoasVindas" class="msg-boas-vindas">Bem-vindo à nossa vitrine!</p>
+    </header>
+
+    <div id="productDetail"></div>
+
+    <div id="barMontar" class="bar-montar-container" onclick="window.abrirConfigComida(null, true)">
+        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+            <span id="txtBarMontar" style="font-weight: 800; font-size: 14px; letter-spacing: 0.5px;">MONTAR MEU PEDIDO</span>
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="overlayComida" onclick="window.fecharModalComida()"></div>
+    <div id="modalComida">
+        <div class="modal-header">
+            <h3 id="modalNome" style="margin:0; font-size: 18px;">Personalizar</h3>
+            <button onclick="window.fecharModalComida()" style="background:none; border:none; font-size:24px;">&times;</button>
+        </div>
+        <div id="modalContent"></div>
+        <div style="padding: 15px;">
+            <div id="obs-container-modal" style="margin-bottom: 15px;">
+                <label style="font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px; display: block;">Alguma observação?</label>
+                <textarea id="gourmet-obs" class="obs-box" placeholder="Ex: Sem cebola, bem passado..."></textarea>
+            </div>
+            <button id="btnConfirmarConfig" class="btn-gourmet-action">ADICIONAR R$ 0,00</button>
+        </div>
+    </div>
+
+    <div id="carrinho-flutuante" onclick="window.abrirModalCarrinho()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="carrinho-count">0</span>
+    </div>
+
+    <script src="js/carrinho.js"></script>
+    <script type="module" src="js/vitrine-cartao.js"></script>
+    <script>
+        window.fecharModalComida = () => {
+            document.getElementById('modalComida').classList.remove('active');
+            document.getElementById('overlayComida').style.display = 'none';
+        };
+        window.selecionarTamanho = (btn, tamanho) => {
+            const container = btn.parentElement;
+            container.querySelectorAll('.btn-tamanho').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            window.tamanhoSelecionadoAtual = tamanho;
+        };
+    </script>
+</body>
+</html>

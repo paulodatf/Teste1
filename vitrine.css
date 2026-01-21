@@ -1,0 +1,75 @@
+/* css/vitrine.css */
+:root { 
+    --orange: #ee4d2d; 
+    --bg: #f5f5f5; 
+    --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body { 
+    margin: 0; 
+    background-color: var(--bg); 
+    font-family: -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    background: var(--white);
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 50px;
+    border-bottom: 1px solid #eee;
+}
+
+.back-btn { color: #333; font-size: 20px; text-decoration: none; margin-right: 15px; }
+
+/* Banner do Lojista */
+.shop-banner {
+    background: #ffffff;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.shop-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.shop-name-banner { font-weight: bold; font-size: 14px; }
+.shop-online-tag { font-size: 10px; color: #25d366; }
+
+/* Destaque TRAVADO */
+.destaque-container { background: white; width: 100%; }
+.slider-wrapper { position: relative; width: 100vw; aspect-ratio: 1/1; overflow: hidden; }
+.image-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.image-slider::-webkit-scrollbar { display: none; }
+.image-slider img { width: 100vw; height: 100vw; object-fit: cover; scroll-snap-align: start; }
+
+.photo-counter {
+    position: absolute; bottom: 12px; right: 12px;
+    background: rgba(0,0,0,0.5); color: white;
+    padding: 2px 8px; border-radius: 10px; font-size: 11px;
+}
+
+.product-info-box { padding: 15px; }
+.p-price-main { color: var(--orange); font-size: 24px; font-weight: bold; }
+.p-name-main { font-size: 16px; margin-top: 5px; color: #333; }
+
+.btn-whatsapp {
+    display: block; background: #25d366; color: white;
+    text-align: center; padding: 12px; border-radius: 4px;
+    text-decoration: none; font-weight: bold; margin-top: 15px;
+}
+
+.section-title { padding: 12px 15px; font-size: 12px; font-weight: bold; color: #888; }
+
+/* Grade de Outros Produtos */
+.grid-produtos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; }
+.card-menor { background: white; display: flex; flex-direction: column; }
+.img-container-mini { width: 100%; aspect-ratio: 1/1; overflow: hidden; }
+.img-container-mini img { width: 100%; height: 100%; object-fit: cover; }
+.card-info { padding: 8px; }
+.p-name-mini { font-size: 12px; color: #333; height: 32px; overflow: hidden; }
+.p-price-mini { color: var(--orange); font-weight: bold; margin-top: 4px; }
